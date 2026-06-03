@@ -1,0 +1,17 @@
+- name: install nginx on all servers
+  hosts: webservers
+  become: yes
+  tasks:
+      - name: Install nginx
+        command: yum install -y nginx
+
+      - name: Start nginx
+        service:
+             name: nginx
+             state: started
+             enabled: yes
+      
+      - name: Copy website files
+        copy:
+            src: files/website/
+            dest: /usr/share/nginx/html/
